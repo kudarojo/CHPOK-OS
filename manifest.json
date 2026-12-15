@@ -1,0 +1,35 @@
+{
+  "name": "CHOPK OS",
+  "version": "01",
+  "board": "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
+  "parts": [
+    {
+      "file": "bootloader.bin",
+      "address": 0,
+      "size": 19968,
+      "sha256": "a672bb2ca37b0e5fe66fd6481e3e26a9bc14f462f773affbe74a9702ed9cbe57",
+      "md5": "8b52f6e439490284dab289448ed6f843"
+    },
+    {
+      "file": "partitions.bin",
+      "address": 32768,
+      "size": 3072,
+      "sha256": "36d00268bf809898d080ec822be0927177ecc5f1649e5cea68a2ff2d74fbbcf9",
+      "md5": "a542b7b97958192dd0382a933a1515bf"
+    },
+    {
+      "file": "boot_app0.bin",
+      "address": 57344,
+      "size": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0",
+      "md5": "e6327541e2dc394ca2c3b3280ac0f39f"
+    },
+    {
+      "file": "chopk.bin",
+      "address": 65536,
+      "size": 1752464,
+      "sha256": "6cddf9bc254b06b9ae7795d334ce4093d0bcac6ffb83a8f262956336dbfe9e03",
+      "md5": "690884379af828eb3a9d810b2a2e1eb0"
+    }
+  ]
+}
