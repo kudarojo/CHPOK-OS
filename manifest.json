@@ -1,6 +1,6 @@
 {
-  "name": "CHOPK OS",
-  "version": "01",
+  "name": "CHPOK OS",
+  "version": "02",
   "board": "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
   "parts": [
     {
@@ -25,11 +25,11 @@
       "md5": "e6327541e2dc394ca2c3b3280ac0f39f"
     },
     {
-      "file": "chopk.bin",
+      "file": "chpok.bin",
       "address": 65536,
-      "size": 1752464,
-      "sha256": "6cddf9bc254b06b9ae7795d334ce4093d0bcac6ffb83a8f262956336dbfe9e03",
-      "md5": "690884379af828eb3a9d810b2a2e1eb0"
+      "size": 1838640,
+      "sha256": "5345ccc29026fbb9d020ee6dd3da45ed2dad2256d4b6179209e9b05c51f97ee0",
+      "md5": "26d6c35a15fae22bceba8dd3d5a01cff"
     }
   ]
 }

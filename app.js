@@ -1,10 +1,10 @@
 import {drawPet} from './face.js';
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
-const glyphs={usb:'M12 21V4 M9 6l3-4 3 4 M12 17l-6-4v-3 M12 14l6-4V8 M5 10a1 1 0 1 0 2 0a1 1 0 1 0-2 0 M17 6h2v2h-2Z M11 20a1 1 0 1 0 2 0a1 1 0 1 0-2 0',arrow:'M3 12h17M13 5l7 7-7 7',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',tune:'M4 7h3m5 0h8M4 17h8m5 0h3 M7 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0 M12 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',touch:'M9 11V5a1.6 1.6 0 0 1 3.2 0v7l1-2q2-1 3 1 2-1 3 1 2 0 2 2l-1 5q-1 3-4 3h-5l-6-7q-1-3 2-2l2 2v-4M5 8A6 6 0 0 1 16 4',motion:'M7 6l-3 3m0-4v4h4m9 9 3-3m0 4v-4h-4 M9 3a9 9 0 0 1 12 9 M15 21A9 9 0 0 1 3 12 M8 14l3-6 5 2-3 6Z',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 17.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0'};
+const glyphs={sound:'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12',usb:'M12 21V4 M9 6l3-4 3 4 M12 17l-6-4v-3 M12 14l6-4V8 M5 10a1 1 0 1 0 2 0a1 1 0 1 0-2 0 M17 6h2v2h-2Z M11 20a1 1 0 1 0 2 0a1 1 0 1 0-2 0',arrow:'M3 12h17M13 5l7 7-7 7',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',tune:'M4 7h3m5 0h8M4 17h8m5 0h3 M7 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0 M12 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',touch:'M9 11V5a1.6 1.6 0 0 1 3.2 0v7l1-2q2-1 3 1 2-1 3 1 2 0 2 2l-1 5q-1 3-4 3h-5l-6-7q-1-3 2-2l2 2v-4M5 8A6 6 0 0 1 16 4',motion:'M7 6l-3 3m0-4v4h4m9 9 3-3m0 4v-4h-4 M9 3a9 9 0 0 1 12 9 M15 21A9 9 0 0 1 3 12 M8 14l3-6 5 2-3 6Z',grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 17.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0'};
 for(const i of all('[data-icon]'))i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[i.dataset.icon]+'"/></svg>';
 const emotions=['Спокойствие','Радость','Злость','Грусть','Слёзы','Влюблённость','Мечты','Удивление','Головокружение','Отдых','Жар','Сон','Загрузка','Пасхалка'];
 let state=[1,0,0,1,40,40,0,9,1,0,0,255],mood=0,dirty=false,active='home',lastPet=0;
-const colors=['#d71921','#f27020','#d9aa00','#009d71','#1474e9','#8641df','#df3082'];
+const colors=['#f23849','#f27020','#d9aa00','#009d71','#1474e9','#8641df','#df3082'];
 const names=['Красный','Оранжевый','Жёлтый','Зелёный','Синий','Фиолетовый','Розовый'];
 function route(){
   active=['panel','install','guide'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
@@ -18,10 +18,17 @@ for(const btn of all('[data-dir]'))btn.onclick=()=>feel(mood+Number(btn.dataset.
 $('pet').onclick=()=>{feel(Date.now()-lastPet<2500?5:1);lastPet=Date.now();};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let lastFrame=0;
+$('listen').onclick=()=>drawPet.sing(mood).catch(error);
+const expressions='Спокойствие|Радость|Грусть|Злость|Удивление|Сонливость|Сон|Скепсис|Любопытство|Любовь|Головокружение|Ой!|Рассеянность|Воспалённый глаз|Укачало|Недомогание|Усталость|Без сил|Раздражение|Ярость|В гневе|Ворчание|Возмущение|Задиристость|Обида|Отвращение|Подозрение|Недоверие|Испуг|Нервозность|Уныние|Одиночество|Хмурость|Апатия|Смущение|Самодовольство|Скука|Шок|Тревога|Недоумение|Восторг|Подмигивание|Довольство|Уют|Да|Нет'.split('|');
+expressions.forEach((s,i)=>$('expression').add(new Option(s,i)));
+$('tryMood').onclick=async()=>{
+ if(!port){toast('Для примерки на брелоке подключите USB и откройте лицо Чпока.');return;}
+ try {await send('PREVIEW '+$('expression').value);toast('Выражение на брелоке на 4,5 секунды');}catch(e){error(e);}
+};
 function animate(t){
-  if(t-lastFrame>=(reduce.matches?250:24) && ['home','panel'].includes(active)){
+  if(t-lastFrame>=(reduce.matches?200:15) && ['home','panel'].includes(active)){
     lastFrame=t;
-    drawPet(document.querySelector('#'+active+' canvas'),reduce.matches?0:t,active==='home'?mood:0,state[2],colors[state[1]],state[3]);
+    drawPet(document.querySelector('#'+active+' canvas'),reduce.matches?0:t,active==='home'?mood:0,state[2],colors[state[1]],state[3],active==='panel'?+$('expression').value:-1);
   }
   requestAnimationFrame(animate);
 }
@@ -38,6 +45,7 @@ let note;
 function toast(message){clearTimeout(note);$('toast').hidden=false;$('toast').textContent=message;note=setTimeout(()=>$('toast').hidden=true,5500);}
 function error(e){toast(e.name==='NotFoundError'?'Устройство не выбрано':e.message||String(e));}
 function update(){
+ document.documentElement.style.setProperty('--accent',colors[state[1]]);
  all('#colors button').forEach((b,i)=>b.classList.toggle('active',state[1]===i));
  all('#looks button').forEach((b,i)=>b.classList.toggle('active',state[2]===i));
  for(const b of all('[data-key]')){
@@ -117,7 +125,7 @@ function send(cmd){
  const action=async()=>{
   if(!target||target!==writer)throw Error('Подключите Чпока по USB.');
   return new Promise((resolve,reject)=>{
-    const timeout=setTimeout(()=>{pending=null;reject(Error('Чпок не ответил. Выберите работающий порт CHOPK OS и проверьте версию прошивки.'));},4500);
+    const timeout=setTimeout(()=>{pending=null;reject(Error('Чпок не ответил. Выберите работающий порт CHPOK OS и проверьте версию прошивки.'));},4500);
     pending={resolve,reject,timeout};
     target.write(enc.encode('CH1 '+cmd+'\n')).catch(e=>{clearTimeout(timeout);pending=null;reject(e);});
   });
@@ -149,7 +157,7 @@ async function usb(){
 async function bluetooth(){
  if(!navigator.bluetooth)throw Error('Web Bluetooth недоступен. Используйте USB.');
  const uuid=i=>'3621220'+i+'-075c-4aaa-8c75-43484f504b01';
- const d=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'CHOPK'}],optionalServices:[uuid(0)]});
+ const d=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'CHPOK'}],optionalServices:[uuid(0)]});
  await close();device=d;
  try{
   const server=await d.gatt.connect(),svc=await server.getPrimaryService(uuid(0)),status=await svc.getCharacteristic(uuid(1));
@@ -245,3 +253,4 @@ $('flash').onclick=async()=>{
  }catch(e){msg.textContent=e.name==='NotFoundError'?'Порт не выбран.':e.message+' Проверьте режим BOOT и порт USB JTAG/serial.';}
  finally{if(transport)await transport.disconnect().catch(()=>{});$('agree').disabled=false;$('agree').checked=false;$('flash').disabled=true;}
 };
+

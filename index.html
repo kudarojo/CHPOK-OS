@@ -2,14 +2,14 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Чпок — карманный питомец · CHOPK OS</title>
-<meta name="description" content="Виртуальный питомец в круглом брелоке Waveshare. Попробуйте Чпока в браузере, настройте его и обновите CHOPK OS по USB.">
-<meta name="theme-color" content="#101011"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<title>Чпок — карманный питомец · CHPOK OS</title>
+<meta name="description" content="Виртуальный питомец в круглом брелоке Waveshare. Попробуйте Чпока в браузере, настройте его и обновите CHPOK OS по USB.">
+<meta name="theme-color" content="#000000"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="#home" aria-label="На главную"><img src="icon.svg" width="38" height="38" alt="">CHOPK<span>OS</span></a>
+<a class="brand" href="#home" aria-label="На главную"><img src="icon.svg" width="38" height="38" alt="">CHPOK<span>OS</span></a>
 <nav><a href="#home">Главная</a><a href="#panel">Настройки</a><a href="#install">Прошивка</a><a href="#guide">Помощь</a></nav>
 <button id="connect" class="outline"><i data-icon="usb"></i><span>Подключить</span></button>
 </div></header>
@@ -17,17 +17,18 @@
 <section id="home">
 <div class="hero">
 <div class="intro">
-<div class="eyebrow"><em></em> CHOPK OS <span>/</span> 01</div>
+<div class="eyebrow"><em></em> CHPOK OS <span>/</span> 02</div>
 <h1>Привет,<br>я Чпок<span>.</span></h1>
 <p>Живу в круглом брелоке. Радуюсь, когда меня гладят, скучаю без тебя и засыпаю на столе.</p>
 <div class="actions"><a class="btn red" href="#install">Установить <i data-icon="arrow"></i></a><a class="btn outline" href="#panel"><i data-icon="tune"></i>Настроить</a></div>
 </div>
 <div class="show">
-<div class="halo"></div><div class="device">
+<div class="device">
 <div class="lug"></div><div class="loop"></div><div class="pin"></div><div class="switch"></div><div class="ring">
 <div class="glass"><button class="face" id="pet" aria-label="Погладить Чпока"><canvas width="466" height="466"></canvas></button></div>
 </div></div>
-<div class="switcher"><button class="round" data-dir="-1" aria-label="Предыдущая эмоция"><i data-icon="left"></i></button><span id="feeling" aria-live="polite">Спокойствие</span><button class="round" data-dir="1" aria-label="Следующая эмоция"><i data-icon="right"></i></button></div>
+<div class="switcher"><button class="round" data-dir="-1" aria-label="Предыдущая эмоция"><i data-icon="left"></i></button><span id="feeling" aria-live="polite">Спокойствие</span><button class="round" data-dir="1" aria-label="Следующая эмоция"><i data-icon="right"></i></button>
+<button class="round" id="listen" aria-label="Послушать голос в браузере" title="Послушать голос в браузере"><i data-icon="sound"></i></button></div>
 </div>
 </div>
 <div class="features">
@@ -49,11 +50,14 @@
 <div>
 <div class="tabs"><button class="active">Чпок</button><button>Связь</button><button>Бейдж и QR</button><button>Дневник</button></div>
 <div class="sheet">
-<h3>Стиль глаз</h3><div class="choices" id="looks"><button>Скруглённые</button><button>Круглые</button><button>Точки</button></div>
+<h3>Мой Чпок</h3><p>Смените форму глаз и выберите выражение для примерки. Сохранить настройки можно кнопкой внизу.</p>
+<label>Выражение<select id="expression" aria-label="Выражение"></select></label>
+<button id="tryMood" class="btn outline">Показать на брелоке по USB</button>
+<h3>Форма глаз</h3><div class="choices" id="looks"><button>Чпок</button><button>Круглые</button><button>Овальные</button></div>
 <label>Ротик<input type="checkbox" data-key="3" checked></label>
-<h3>Основной цвет</h3><div class="colors" id="colors"></div>
+<h3>Цвет меню и бликов</h3><div class="colors" id="colors"></div>
 <label>Яркость <output></output><input type="range" min="5" max="100" data-key="4" value="40"></label>
-<label>Звук<input type="checkbox" data-key="6"></label>
+<label>Звук на брелоке<input type="checkbox" data-key="6"></label>
 <label>Громкость <output></output><input type="range" data-key="5" value="40"></label>
 <label>Сон на столе<select data-key="7"><option value="9">9 секунд</option><option value="15">15 секунд</option><option value="30">30 секунд</option><option value="60">Минута</option><option value="0">Никогда</option></select></label>
 <label>Пасхалки со вспышками<input type="checkbox" data-key="8" checked></label>
@@ -70,7 +74,7 @@
 <div class="actions"><button type="button" id="off">Отключить</button><button type="button" id="forget">Забыть сеть</button></div>
 </form>
 <hr><h3>Bluetooth</h3><p>На брелоке откройте «Настройки», дважды смахните вверх и нажмите «Подключить». Оставьте этот экран открытым для записи по Bluetooth.</p>
-<button class="btn outline" id="wireless">Выбрать CHOPK OS</button>
+<button class="btn outline" id="wireless">Выбрать CHPOK OS</button>
 <hr><h3>Дата и время</h3><p>Подключитесь по USB для синхронизации с часовым поясом компьютера.</p><button id="clock" class="btn outline">Сверить часы</button>
 </div>
 <div class="sheet" hidden>
@@ -92,9 +96,9 @@
 </section>
 <section id="install" hidden>
 <div class="eyebrow"><em></em> WAVESHARE · ESP32-S3</div>
-<h2>Установить CHOPK OS<span>.</span></h2>
+<h2>Установить CHPOK OS<span>.</span></h2>
 <div class="workspace">
-<aside><img src="boot.png" alt="Загрузка CHOPK OS" class="screen"><h3>CHOPK OS · 01</h3><p>Для Waveshare ESP32-S3-Touch-AMOLED-1.75C<br>466 × 466 · 32 МБ · OPI PSRAM</p><a href="manifest.json" target="_blank" rel="noopener">Состав сборки ↗</a></aside>
+<aside><img src="boot.png" alt="Загрузка CHPOK OS" class="screen"><h3>CHPOK OS · 02</h3><p>Для Waveshare ESP32-S3-Touch-AMOLED-1.75C<br>466 × 466 · 32 МБ · OPI PSRAM</p><a href="manifest.json" target="_blank" rel="noopener">Состав сборки ↗</a></aside>
 <div class="sheet">
 <h3>01 &nbsp; Подключите USB-C</h3><p>Откройте страницу в Chrome или Edge на компьютере. Подключите брелок кабелем с передачей данных. Закройте монитор порта Arduino.</p>
 <h3>02 &nbsp; Включите режим прошивки</h3><p>Удерживайте BOOT, кратко нажмите RESET и отпустите BOOT. Выберите USB JTAG/serial в окне браузера после нажатия кнопки установки.</p>
@@ -106,16 +110,17 @@
 <section id="guide" hidden><div class="eyebrow"><em></em> ПОДСКАЗКИ</div><h2>Как играть<span>?</span></h2>
 <div class="sheet faq">
 <details open><summary>Как открыть меню и вернуться?</summary><p>Проведите снизу вверх, листайте карточки по горизонтали. Тап открывает выбранную. Жест от левого края вправо возвращает назад. Сверху вниз с главного экрана открываются яркость, звук и связь.</p></details>
-<details><summary>Как погладить Чпока и изменить глаза?</summary><p>Медленно проведите пальцем по лицу дольше половины секунды. Повторите, чтобы увидеть сердечки. Удерживайте палец неподвижно 0,6 секунды и отпустите для редактора. В нём листайте разделы по вертикали и варианты по горизонтали.</p></details>
+<details><summary>Как погладить Чпока и изменить глаза?</summary><p>Медленно проведите пальцем по лицу дольше половины секунды. Повторите, чтобы увидеть сердечки. Проведите сверху вниз, нажмите «Мой Чпок». Нажмите на строку «Глаза», «Ротик» или «Цвет меню», затем «Готово».</p></details>
 <details><summary>Почему Чпок спит или показывает батарейку?</summary><p>Лёжа экраном вверх, Чпок засыпает. При питании по USB он отдыхает. Экраном вниз он гасит дисплей, звук отключается. Поднимите брелок или коснитесь экрана после переворота.</p></details>
-<details><summary>Что произойдёт при тройном тапе?</summary><p>Три быстрых касания запускают случайную пасхалку. В некоторых есть одиночная яркая вспышка. Их можно отключить в настройках. В браузере по нажатию Чпок только радуется.</p></details>
-<details><summary>Как подключить мышь, музыку и телевизор?</summary><p>Включите BLE в шторке, на ПК или Android TV выберите CHOPK OS. Используйте одного получателя за раз. В «Мыши» доступны USB и BLE. Удерживайте тачпад для управления наклоном. Поддержка кнопок камеры, ТВ и событий зависит от устройства.</p></details>
+<details><summary>Что произойдёт при тройном тапе?</summary><p>Три быстрых касания запускают случайную пасхалку. Сверху появится название аниме, снизу название приёма. В некоторых есть одиночная яркая вспышка. Их можно отключить в настройках. В браузере по нажатию Чпок только радуется.</p></details>
+<details><summary>Как подключить мышь, музыку и телевизор?</summary><p>Включите BLE в шторке, на ПК или Android TV выберите CHPOK OS. Используйте одного получателя за раз. В «Мыши» доступны USB и BLE. Удерживайте тачпад для управления наклоном. Поддержка кнопок камеры, ТВ и событий зависит от устройства.</p></details>
 <details><summary>Если брелок не виден</summary><p>Проверьте кабель, закройте другие программы с открытым портом. Для настроек выберите порт работающего Чпока. Для прошивки переведите устройство в режим BOOT. Если системный диалог не появился, используйте Chrome или Edge через HTTPS или localhost.</p></details>
 </div></section>
 </main>
-<footer class="wrap"><span>CHOPK OS &nbsp; · &nbsp; Чпок вдохновлён <a href="https://github.com/NovikovVisuals/Pip-KeyPet">Пипом</a></span><a href="https://github.com/kudarojo/CHOPK-OS">GitHub ↗</a></footer>
+<footer class="wrap"><span>CHPOK OS &nbsp; · &nbsp; Чпок вдохновлён <a href="https://github.com/NovikovVisuals/Pip-KeyPet">Пипом</a></span><a href="https://github.com/kudarojo/CHPOK-OS">GitHub ↗</a></footer>
 <dialog id="dialog"><button class="close" aria-label="Закрыть">×</button><h3>Подключить Чпока</h3><p>Выберите способ связи с брелоком.</p>
 <button class="btn red" id="usb"><i data-icon="usb"></i>По USB</button>
 <button class="btn outline" id="ble">По Bluetooth</button>
 <p>USB открывает все настройки. По Bluetooth можно изменить внешний вид, звук и сон.</p></dialog>
 <div id="toast" role="status" hidden></div></body></html>
+
