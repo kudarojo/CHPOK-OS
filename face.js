@@ -90,3 +90,54 @@ async function sing(mode) {
 }
 drawPet.sing=sing;
 
+
+
+// CHPOK's own eye geometry. The effect palette never changes the saved accent.
+drawPet.effect=function(canvas,index,elapsed,mouth){
+ const ctx=canvas.getContext('2d'),t=elapsed/1000,red='#D71921',ice='#00E5FF';
+ const circle=(x,y,r,c,width=0)=>{
+   ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+   if(width){ctx.lineWidth=width;ctx.strokeStyle=c;ctx.stroke();}
+   else {ctx.fillStyle=c;ctx.fill();}
+ };
+ ctx.save();ctx.fillStyle='#000';ctx.fillRect(0,0,466,466);
+ ctx.translate(233,222);
+ if(index===2){
+   for(let q=0;q<3;q++){
+     const v=(t*.77+q/3)%1;
+     ctx.globalAlpha=1-v;circle(0,0,55+183*v,red,5-v*3);
+   }
+   ctx.globalAlpha=1;ctx.strokeStyle=red;ctx.lineWidth=4;
+   for(let s of [-1,1]){
+     ctx.beginPath();ctx.moveTo(s*125,-58);ctx.lineTo(s*175,-100);ctx.lineTo(s*142,-92);
+     ctx.lineTo(s*(175+7*Math.sin(t*8)),-133);ctx.stroke();
+   }
+ }
+ for(const side of [-1,1]){
+   const x=side*94,y=5*Math.sin(t*2+side*.17);
+   ctx.beginPath();ctx.roundRect(x-70,y-80,140,160,63);
+   ctx.fillStyle=index===0?red:index===1?ice:'white';ctx.fill();
+   if(index===0){
+     circle(x,y,48,'#000',3);circle(x,y,23,'#000');
+     for(let q=0;q<3;q++){
+       const a=2*t+q*Math.PI*2/3;
+       ctx.save();ctx.translate(x+48*Math.cos(a),y+48*Math.sin(a));ctx.rotate(a);
+       circle(0,0,10,'black');ctx.beginPath();ctx.moveTo(9,4);ctx.quadraticCurveTo(10,-16,-11,-20);ctx.lineTo(-4,-6);ctx.fill();ctx.restore();
+     }
+   }else if(index===1){
+     circle(x,y,42+5*Math.sin(t*5),'#fff',3);
+     circle(x,y,23+6*Math.cos(t*5),'#fff');
+     for(let i=0;i<10;i++){
+       let a=i*2.39+t*.54,r=96+12*Math.sin(i+t*2);
+       let u=x+Math.cos(a)*r,v=y+Math.sin(a)*r;
+       circle(u,v,2+(i%3),i%2?ice:'#fff');
+     }
+   }else{
+     circle(x,y,51,'black');circle(x,y,37+3*Math.sin(t*6),red,8);
+     circle(x,y,21,red,4);circle(x,y,9,'white');
+   }
+ }
+ if(mouth){ctx.lineCap='round';ctx.lineWidth=8;ctx.strokeStyle='white';ctx.beginPath();ctx.moveTo(-26,113);ctx.quadraticCurveTo(0,123,26,113);ctx.stroke();}
+ ctx.textAlign='center';ctx.font='600 19px Plex, monospace';ctx.fillStyle=index===1?ice:'#fff';
+ ctx.fillText(['NARUTO','JUJUTSU KAISEN','ONE PIECE'][index],0,166);ctx.restore();
+};

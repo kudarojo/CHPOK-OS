@@ -1,6 +1,6 @@
 {
   "name": "CHPOK OS",
-  "version": "02",
+  "version": "03",
   "board": "Waveshare ESP32-S3-Touch-AMOLED-1.75C",
   "parts": [
     {
@@ -14,8 +14,8 @@
       "file": "partitions.bin",
       "address": 32768,
       "size": 3072,
-      "sha256": "36d00268bf809898d080ec822be0927177ecc5f1649e5cea68a2ff2d74fbbcf9",
-      "md5": "a542b7b97958192dd0382a933a1515bf"
+      "sha256": "ec8e46258d91e5cd012887d0e3431aabf35d067664a32e6aaa64a73fcd43e47c",
+      "md5": "20e3199a46590bba132cbaaf09a7ba4d"
     },
     {
       "file": "boot_app0.bin",
@@ -27,9 +27,9 @@
     {
       "file": "chpok.bin",
       "address": 65536,
-      "size": 1838640,
-      "sha256": "5345ccc29026fbb9d020ee6dd3da45ed2dad2256d4b6179209e9b05c51f97ee0",
-      "md5": "26d6c35a15fae22bceba8dd3d5a01cff"
+      "size": 2038768,
+      "sha256": "393c2580033d16a5b89f6c62c2a2914960e2a8e428436dc80aeb0b90b2bbc506",
+      "md5": "6c3346189ce5f29053d368eb2ac63a14"
     }
   ]
 }

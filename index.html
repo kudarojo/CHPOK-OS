@@ -10,17 +10,18 @@
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#home" aria-label="На главную"><img src="icon.svg" width="38" height="38" alt="">CHPOK<span>OS</span></a>
-<nav><a href="#home">Главная</a><a href="#panel">Настройки</a><a href="#install">Прошивка</a><a href="#guide">Помощь</a></nav>
+<nav><a href="#home">Главная</a><a href="#panel">Настройки</a><a href="#install">Прошивка</a><a href="#developers">Разработчикам</a><a href="#guide">Помощь</a></nav>
 <button id="connect" class="outline"><i data-icon="usb"></i><span>Подключить</span></button>
 </div></header>
 <main class="wrap">
 <section id="home">
 <div class="hero">
 <div class="intro">
-<div class="eyebrow"><em></em> CHPOK OS <span>/</span> 02</div>
+<div class="eyebrow"><em></em> CHPOK OS <span>/</span> 03</div>
 <h1>Привет,<br>я Чпок<span>.</span></h1>
 <p>Живу в круглом брелоке. Радуюсь, когда меня гладят, скучаю без тебя и засыпаю на столе.</p>
 <div class="actions"><a class="btn red" href="#install">Установить <i data-icon="arrow"></i></a><a class="btn outline" href="#panel"><i data-icon="tune"></i>Настроить</a></div>
+<div class="byline">Создатели · <a href="https://github.com/kudarojo/CHPOK-OS">kudarojo + ChatGPT ↗</a></div>
 </div>
 <div class="show">
 <div class="device">
@@ -32,12 +33,16 @@
 </div>
 </div>
 <div class="features">
-<div><i data-icon="touch"></i><div><h3>Чувствует касания</h3><p>Погладь или нажми трижды</p></div></div>
+<div><i data-icon="touch"></i><div><h3>Чувствует касания</h3><p>Три тапа по глазам откроют пасхалку</p></div></div>
 <div><i data-icon="motion"></i><div><h3>Реагирует на движение</h3><p>Наклони, встряхни, переверни</p></div></div>
 <div><i data-icon="grid"></i><div><h3>27 карточек</h3><p>Игры, инструменты и настройки</p></div></div>
 </div>
 <div class="catalog"><div class="eyebrow"><em></em> ВНУТРИ БРЕЛОКА</div><h2>Чем займёмся?</h2>
 <div id="previews"></div></div>
+<article class="about"><div><div class="eyebrow"><em></em> О ПРОЕКТЕ</div><h3>kudarojo + ChatGPT</h3></div>
+<div><p>Чпок — мой эксперимент с карманным питомцем. Вдохновил его Давид Новиков, автор <a href="https://github.com/NovikovVisuals/Pip-KeyPet">Пипа</a>.</p>
+<p>Проект создан ChatGPT вместе с kudarojo в ознакомительных целях. Новые версии вряд ли выйдут.</p>
+<a href="https://github.com/kudarojo/CHPOK-OS">Проект на GitHub ↗</a></div></article>
 </section>
 <section id="panel" hidden>
 <div class="eyebrow"><em></em> ПАНЕЛЬ УПРАВЛЕНИЯ</div>
@@ -46,6 +51,7 @@
 <aside><div class="mini"><canvas width="466" height="466"></canvas></div>
 <h3 id="connection">Предпросмотр</h3><p id="details">Изменения видны здесь. Подключите брелок, чтобы записать их на устройство.</p>
 <button class="btn red" id="pair">Подключить</button>
+<button class="btn outline" id="pairBle">По Bluetooth</button><p class="hint" id="bleHelp">На Чпоке откройте «Настройки» → Bluetooth → «Подключить».</p>
 </aside>
 <div>
 <div class="tabs"><button class="active">Чпок</button><button>Связь</button><button>Бейдж и QR</button><button>Дневник</button></div>
@@ -57,11 +63,19 @@
 <label>Ротик<input type="checkbox" data-key="3" checked></label>
 <h3>Цвет меню и бликов</h3><div class="colors" id="colors"></div>
 <label>Яркость <output></output><input type="range" min="5" max="100" data-key="4" value="40"></label>
-<label>Звук на брелоке<input type="checkbox" data-key="6"></label>
+
 <label>Громкость <output></output><input type="range" data-key="5" value="40"></label>
 <label>Сон на столе<select data-key="7"><option value="9">9 секунд</option><option value="15">15 секунд</option><option value="30">30 секунд</option><option value="60">Минута</option><option value="0">Никогда</option></select></label>
 <label>Пасхалки со вспышками<input type="checkbox" data-key="8" checked></label>
-<label>Реакция на шум и выдох<input type="checkbox" data-key="9"></label>
+<h3>Что Чпок замечает</h3>
+<div id="senses">
+<label><span>Тряска<small>Закружится голова</small></span><input type="checkbox" role="switch" data-key="10"></label>
+<label><span>Подуть<small>Зажмурится от выдоха</small></span><input type="checkbox" role="switch" data-key="9"></label>
+<label><span>Сон экраном вниз<small>Уснёт и погасит экран</small></span><input type="checkbox" role="switch" data-key="11"></label>
+<label><span>Звук<small>Будет пищать и мурчать</small></span><input type="checkbox" role="switch" data-key="6"></label>
+<label><span>Зарядка = еда<small>Порадуется и постепенно наестся</small></span><input type="checkbox" role="switch" data-key="12"></label>
+<label><span>Громкие звуки<small>Испугается хлопка рядом</small></span><input type="checkbox" role="switch" data-key="13"></label>
+</div><p class="hint">Для выдоха и хлопка Чпок слушает микрофон. Аудио не сохраняется.</p>
 <button class="btn red save" id="apply">Записать в Чпока</button>
 </div>
 <div class="sheet" hidden>
@@ -71,38 +85,68 @@
 <label>Сеть<input name="ssid" list="networks" placeholder="Название сети" required maxlength="32"></label><datalist id="networks"></datalist>
 <label>Пароль<input type="password" name="pass" autocomplete="new-password" maxlength="63" placeholder="Пусто для открытой сети"></label>
 <div class="actions"><button type="button" class="btn outline" id="scan">Найти сети</button><button class="btn red">Подключить Wi-Fi</button></div>
-<div class="actions"><button type="button" id="off">Отключить</button><button type="button" id="forget">Забыть сеть</button></div>
+<div class="actions"><button type="button" id="on">Включить Wi-Fi</button><button type="button" id="off">Отключить</button><button type="button" id="forget">Забыть сеть</button></div>
 </form>
 <hr><h3>Bluetooth</h3><p>На брелоке откройте «Настройки», дважды смахните вверх и нажмите «Подключить». Оставьте этот экран открытым для записи по Bluetooth.</p>
-<button class="btn outline" id="wireless">Выбрать CHPOK OS</button>
-<hr><h3>Дата и время</h3><p>Подключитесь по USB для синхронизации с часовым поясом компьютера.</p><button id="clock" class="btn outline">Сверить часы</button>
+<div class="actions"><button class="btn outline" id="showBle" hidden>Открыть Bluetooth на Чпоке</button><button class="btn outline" id="wireless">Выбрать CHPOK OS</button></div>
+<hr><h3>Дата и время</h3><p>При подключении к Wi-Fi Чпок сверяет часы автоматически. По USB можно сохранить часовой пояс компьютера.</p><button id="clock" class="btn outline">Сверить часы</button><p id="ntp"></p>
+<hr><h3>Обновление по Wi-Fi</h3><p>С версии 03 Чпок может обновиться сам. Подключите USB для управления с сайта или откройте «Обновление» в настройках брелока.</p>
+<p id="otaState" role="status"></p><div class="actions"><button class="btn outline" id="otaCheck">Проверить</button><button class="btn red" id="otaInstall" disabled>Установить</button></div>
 </div>
 <div class="sheet" hidden>
-<h3>Визитка</h3><p>Коснитесь экрана в приложении «Ссылки», чтобы сменить QR-код. Для записи подключите USB.</p>
+<h3>Бейдж</h3><p>Так вас увидят на экране Чпока. Подключите USB для записи.</p>
+<form id="badgeForm" autocomplete="off">
+<div class="badgeFields"><label>Имя<input name="first" maxlength="19" placeholder="Твоё" required></label>
+<label>Фамилия<input name="last" maxlength="19" placeholder="Имя"></label>
+<label>Подпись снизу<input name="tag" maxlength="19" placeholder="Необязательно"></label></div>
+<div id="badgePreview"><div class="badgeEyes"></div><strong>Твоё</strong><strong>Имя</strong><small>CHPOK</small></div>
+<button class="btn red">Сохранить бейдж</button></form>
+<hr><h3>QR-коды</h3><p>Коснитесь экрана в приложении «Ссылки», чтобы сменить QR-код.</p>
 <form id="profile">
-<label>Бейдж<input maxlength="19" value="Чпок" required></label>
 <label>Ссылка 1<input type="url" maxlength="134" placeholder="https://"></label>
 <label>Ссылка 2<input type="url" maxlength="134" placeholder="https://"></label>
 <label>Ссылка 3<input type="url" maxlength="134" placeholder="https://"></label>
-<button class="btn red">Сохранить на брелоке</button></form></div>
+<button class="btn red">Сохранить ссылки</button></form></div>
 <div class="sheet" hidden>
 <h3>Как Чпок?</h3><p id="cause">Подключите USB для просмотра потребностей и последних эмоций.</p>
 <div id="meters"></div><div class="choices" id="care"><button>Покормить</button><button>Погладить</button><button>Поиграть</button></div>
 <h3>История</h3><div id="history"></div>
-<details><summary>Правила поведения</summary><p>Изменения действуют до перезагрузки. Доступно по USB.</p><button id="loadRules">Прочитать параметры</button><div id="rules"></div></details>
+<div id="diaryRules"><details id="ruleBox"><summary>Правила поведения</summary><p>Изменения действуют до перезагрузки. Доступно по USB.</p><div class="actions"><button id="loadRules">Прочитать параметры</button><button id="resetRules" class="btn outline">Сбросить по умолчанию</button></div><div id="rules"></div></details></div>
 </div>
 </div>
 </div>
 </section>
+<section id="developers" hidden>
+<div class="eyebrow"><em></em> CHPOK OS / 03</div>
+<h2>Для разработчиков<span>.</span></h2>
+<p class="lead">Подключите Чпока по USB, чтобы увидеть его настроение, проверить мимику и забрать журнал батареи.</p>
+<div class="devGrid">
+<article class="sheet"><div class="eyebrow">ОТЛАДКА</div><p>Дерево эмоций, история за сутки и правила поведения. Кабель перейдёт в новую вкладку.</p><a id="openDebug" href="#debug" class="btn outline" target="_blank" rel="noopener">Открыть отладку ↗</a></article>
+<article class="sheet"><div class="eyebrow">РЕЖИМ РАЗРАБОТЧИКА</div><p>На лице появятся контуры глаз, направление взгляда, области перерисовки и координаты.</p><div class="choices"><button id="devOn">Включить</button><button id="devOff">Выключить</button></div><small id="devMode"></small></article>
+<article class="sheet"><div class="eyebrow">ЖУРНАЛ БАТАРЕИ</div><p>Каждую минуту Чпок запоминает заряд и напряжение. В памяти остаются последние 1 024 замера, около 17 часов.</p><div class="choices"><button id="csv">Скачать CSV</button><button id="clearBattery">Очистить</button></div><small id="batCount" role="status"></small></article>
+<article class="sheet"><div class="eyebrow">СВЯЗЬ</div><p id="devStatus">Для диагностики выберите порт работающего Чпока.</p><button class="btn outline devUsb">Подключить USB</button></article>
+</div></section>
+<section id="debug" hidden>
+<div class="eyebrow"><em></em> ДИАГНОСТИКА / USB</div>
+<h2>Настроение Чпока<span>.</span></h2>
+<div class="actions"><button class="btn outline devUsb">Подключить USB</button><span id="debugStatus" role="status"></span><a href="#developers">Назад</a></div>
+<div class="devGrid">
+<article class="sheet"><div class="eyebrow">ПОЧЕМУ ТАКОЕ НАСТРОЕНИЕ</div><h3 id="nowFace">Жду Чпока</h3><p id="whyText">Откройте лицо на брелоке.</p><ol id="whyList"></ol><div id="needBars"></div></article>
+<article class="sheet"><div class="eyebrow">ПРИМЕРКА ЭМОЦИЙ</div><p>Нажмите на эмоцию, чтобы показать её на брелоке на 4,5 секунды.</p><div id="poses"></div></article>
+<article class="sheet wide"><div class="eyebrow">ПОСЛЕДНИЕ СУТКИ</div><p>Потребности с момента включения. Один замер в минуту. Наведите на график или коснитесь его.</p>
+<button id="getDay" class="btn outline">Загрузить историю</button><canvas id="chart" width="1024" height="190" hidden aria-label="График потребностей"></canvas>
+<output id="dayRead"></output></article>
+<article class="sheet wide" id="debugRules"></article>
+</div></section>
 <section id="install" hidden>
 <div class="eyebrow"><em></em> WAVESHARE · ESP32-S3</div>
 <h2>Установить CHPOK OS<span>.</span></h2>
 <div class="workspace">
-<aside><img src="boot.png" alt="Загрузка CHPOK OS" class="screen"><h3>CHPOK OS · 02</h3><p>Для Waveshare ESP32-S3-Touch-AMOLED-1.75C<br>466 × 466 · 32 МБ · OPI PSRAM</p><a href="manifest.json" target="_blank" rel="noopener">Состав сборки ↗</a></aside>
+<aside><img src="boot.png" alt="Загрузка CHPOK OS" class="screen"><h3>CHPOK OS · 03</h3><p>Для Waveshare ESP32-S3-Touch-AMOLED-1.75C<br>466 × 466 · 32 МБ · OPI PSRAM</p><a href="manifest.json" target="_blank" rel="noopener">Состав сборки ↗</a></aside>
 <div class="sheet">
 <h3>01 &nbsp; Подключите USB-C</h3><p>Откройте страницу в Chrome или Edge на компьютере. Подключите брелок кабелем с передачей данных. Закройте монитор порта Arduino.</p>
 <h3>02 &nbsp; Включите режим прошивки</h3><p>Удерживайте BOOT, кратко нажмите RESET и отпустите BOOT. Выберите USB JTAG/serial в окне браузера после нажатия кнопки установки.</p>
-<h3>03 &nbsp; Запишите прошивку</h3><p>Текущая прошивка и таблица разделов заменятся. Установщик сохраняет раздел NVS данной сборки. У других прошивок разметка может отличаться.</p>
+<h3>03 &nbsp; Запишите прошивку</h3><p>Текущая прошивка и таблица разделов заменятся. Установщик сохраняет раздел NVS данной сборки. Разделы SPIFFS и журнал сбоев меняют адрес. Установщик сайта не переносит их содержимое. Если вы использовали эти разделы, заранее сделайте резервную копию.</p>
 <label class="confirm"><input type="checkbox" id="agree">У меня модель 1.75C, я готов заменить прошивку</label>
 <button class="btn red" id="flash" disabled>Установить по USB <i data-icon="arrow"></i></button>
 <progress id="progress" max="100" value="0" hidden></progress><p id="flashText" role="status"></p>
@@ -112,7 +156,7 @@
 <details open><summary>Как открыть меню и вернуться?</summary><p>Проведите снизу вверх, листайте карточки по горизонтали. Тап открывает выбранную. Жест от левого края вправо возвращает назад. Сверху вниз с главного экрана открываются яркость, звук и связь.</p></details>
 <details><summary>Как погладить Чпока и изменить глаза?</summary><p>Медленно проведите пальцем по лицу дольше половины секунды. Повторите, чтобы увидеть сердечки. Проведите сверху вниз, нажмите «Мой Чпок». Нажмите на строку «Глаза», «Ротик» или «Цвет меню», затем «Готово».</p></details>
 <details><summary>Почему Чпок спит или показывает батарейку?</summary><p>Лёжа экраном вверх, Чпок засыпает. При питании по USB он отдыхает. Экраном вниз он гасит дисплей, звук отключается. Поднимите брелок или коснитесь экрана после переворота.</p></details>
-<details><summary>Что произойдёт при тройном тапе?</summary><p>Три быстрых касания запускают случайную пасхалку. Сверху появится название аниме, снизу название приёма. В некоторых есть одиночная яркая вспышка. Их можно отключить в настройках. В браузере по нажатию Чпок только радуется.</p></details>
+<details><summary>Что произойдёт при тройном тапе?</summary><p>Три быстрых касания запускают случайную пасхалку. Сверху появится название аниме, снизу название приёма. В некоторых есть одиночная яркая вспышка. Их можно отключить в настройках. На главной странице три быстрых нажатия по лицу покажут один из трёх эффектов.</p></details>
 <details><summary>Как подключить мышь, музыку и телевизор?</summary><p>Включите BLE в шторке, на ПК или Android TV выберите CHPOK OS. Используйте одного получателя за раз. В «Мыши» доступны USB и BLE. Удерживайте тачпад для управления наклоном. Поддержка кнопок камеры, ТВ и событий зависит от устройства.</p></details>
 <details><summary>Если брелок не виден</summary><p>Проверьте кабель, закройте другие программы с открытым портом. Для настроек выберите порт работающего Чпока. Для прошивки переведите устройство в режим BOOT. Если системный диалог не появился, используйте Chrome или Edge через HTTPS или localhost.</p></details>
 </div></section>
@@ -121,6 +165,5 @@
 <dialog id="dialog"><button class="close" aria-label="Закрыть">×</button><h3>Подключить Чпока</h3><p>Выберите способ связи с брелоком.</p>
 <button class="btn red" id="usb"><i data-icon="usb"></i>По USB</button>
 <button class="btn outline" id="ble">По Bluetooth</button>
-<p>USB открывает все настройки. По Bluetooth можно изменить внешний вид, звук и сон.</p></dialog>
+<p>По Bluetooth можно изменить внешность, реакции, звук и сон. На брелоке откройте «Настройки», дважды смахните вверх и нажмите «Подключить». Остальные функции доступны по USB.</p></dialog>
 <div id="toast" role="status" hidden></div></body></html>
-
